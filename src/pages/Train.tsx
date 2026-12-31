@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { ChevronRight, ListPlus, Play, Sparkles, Star, Trash2, Upload } from 'lucide-react'
 import { db, uid } from '../lib/db'
 import { startSession, useActive, useProfile, useRoutines } from '../lib/store'
-import { loadCatalog } from '../lib/catalog'
+import { exById, loadCatalog } from '../lib/catalog'
 import { generateRoutine } from '../engine/generator'
 import { GOAL } from '../lib/labels'
 import type { Goal, Routine } from '../lib/types'
@@ -39,8 +39,8 @@ export default function Train() {
     try {
       const data = JSON.parse(await f.text()); const r = data.routine ?? data
       if (!validRoutine(r)) throw new Error()
-      const cat = new Set((await loadCatalog()).map((x) => x.id))
-      const missing = r.days.flatMap((d) => d.items).filter((i) => !cat.has(i.exId)).length
+      await loadCatalog()
+      const missing = r.days.flatMap((d) => d.items).filter((i) => !exById(i.exId)).length
       if (missing) throw new Error(`La rutina usa ${missing} ejercicios que no existen en el catálogo.`)
       const now = Date.now()
       await db.routines.put({ ...r, id: uid(), fav: false, generated: false, nextDay: 0, createdAt: now, updatedAt: now, split: r.split ?? 'Importada' })

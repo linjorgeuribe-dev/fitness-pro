@@ -1,4 +1,9 @@
 # Cambios
+## 0.12.0 — 2026-12-31
+- **Sin animaciones 2D**: se eliminó el maniquí esquemático. Cada ejercicio muestra su video 3D; si aún no tiene, o no carga, muestra sus fotos. La clave técnica se conserva (`src/anim/claves.json`).
+- **Catálogo solo de trabajo muscular**: 633 ejercicios (antes 868). Se retiraron estiramientos, pliometría, cardio, strongman y 16 sueltos de caminar, correr, saltar o equilibrio (`scripts/catalogo-reglas.py`). Se conserva la fuerza con peso corporal y las zancadas con carga.
+- Los retirados no se buscan ni se generan, pero conservan nombre y músculos para leer rutinas e historial anteriores.
+
 ## 0.11.0 — 2026-12-31
 - **Videos 3D (tanda 2)**: 112 videos nuevos para 114 ejercicios: jalones, dominadas, remo y tríceps en polea, elevaciones, aperturas, cruces, encogimientos, remo al mentón, rotaciones de hombro, curl inclinado, zancadas, búlgara, subidas al cajón, sentadilla frontal, peso muerto rumano y buenos días. En total, 252 videos para 263 ejercicios.
 - Producción por lotes de 8 (`scripts/animacion-3d/producir-tanda-2.bat`): Blender se reinicia y ya no agota la memoria de la tarjeta.

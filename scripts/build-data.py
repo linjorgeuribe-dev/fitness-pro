@@ -31,3 +31,4 @@ meta = {'source': 'free-exercise-db (yuhonas) — dominio público (Unlicense)',
 json.dump({'meta': meta, 'items': idx}, open(os.path.join(out, 'exercises.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 json.dump(ins, open(os.path.join(out, 'instructions.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print(meta)
+import subprocess; subprocess.run([sys.executable, '-B', os.path.join(os.path.dirname(__file__), 'catalogo-reglas.py')], check=True)  # retira lo que no es trabajo muscular

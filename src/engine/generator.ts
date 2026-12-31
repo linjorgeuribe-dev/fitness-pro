@@ -5,7 +5,7 @@ import { minutesFor, prescribe } from './prescription'
 export const SLOTS = {
   squat: ['Barbell_Squat', 'Leg_Press', 'Hack_Squat', 'Smith_Machine_Squat', 'Goblet_Squat', 'Dumbbell_Squat', 'Squats_-_With_Bands', 'Bodyweight_Squat'],
   hinge: ['Romanian_Deadlift', 'Barbell_Deadlift', 'Stiff-Legged_Dumbbell_Deadlift', 'Lying_Leg_Curls', 'Seated_Leg_Curl', 'Pull_Through', 'Kettlebell_One-Legged_Deadlift', 'Ball_Leg_Curl', 'Butt_Lift_Bridge'],
-  lunge: ['Dumbbell_Lunges', 'Split_Squat_with_Dumbbells', 'Barbell_Lunge', 'Dumbbell_Step_Ups', 'Smith_Single-Leg_Split_Squat', 'Bodyweight_Walking_Lunge'],
+  lunge: ['Dumbbell_Lunges', 'Split_Squat_with_Dumbbells', 'Barbell_Lunge', 'Dumbbell_Step_Ups', 'Smith_Single-Leg_Split_Squat', 'Step-up_with_Knee_Raise'],
   quadIso: ['Leg_Extensions', 'Single-Leg_Leg_Extension', 'Goblet_Squat', 'Bodyweight_Squat'],
   hamIso: ['Lying_Leg_Curls', 'Seated_Leg_Curl', 'Standing_Leg_Curl', 'Ball_Leg_Curl', 'Seated_Band_Hamstring_Curl', 'Stiff-Legged_Dumbbell_Deadlift'],
   glute: ['Barbell_Hip_Thrust', 'Barbell_Glute_Bridge', 'Pull_Through', 'One-Legged_Cable_Kickback', 'Glute_Kickback', 'Single_Leg_Glute_Bridge', 'Butt_Lift_Bridge'],

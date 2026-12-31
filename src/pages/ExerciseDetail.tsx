@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
-import { loadInstructions, useCatalog } from '../lib/catalog'
+import { exById, loadInstructions, useCatalog } from '../lib/catalog'
 import { CATEGORY, EQUIP, FORCE, LEVEL, MECH, MUSCLE } from '../lib/labels'
 import { useProfile, useSessions, fmtW } from '../lib/store'
 import { prescribe } from '../engine/prescription'
@@ -10,7 +10,7 @@ import { e1rm } from '../engine/calc'
 import { alternatives } from '../engine/generator'
 import { Card, Empty, Page } from '../components/ui'
 import { ExerciseFrames, ExerciseMedia } from '../components/ExerciseMedia'
-import { ExerciseAnimation, videoUrl } from '../anim/ExerciseAnimation'
+import { ExerciseVideo } from '../anim/ExerciseVideo'
 import { BodyMap } from '../components/BodyMap'
 import { LineChart } from '../components/Charts'
 import { ExerciseRow } from './Explore'
@@ -22,9 +22,8 @@ export function ExerciseInfo({ ex, compact }: { ex: Exercise; compact?: boolean 
   useEffect(() => { let on = true; setSteps(null); loadInstructions().then((d) => on && setSteps(d[ex.id] ?? [])).catch(() => on && setErr(true)); return () => { on = false } }, [ex.id])
   return (
     <div className="space-y-4">
-      <ExerciseAnimation ex={ex} />
-      {/* Con video 3D las fotos sobran; sin conexión y sin video guardado queda el esquema 2D. */}
-      {!videoUrl(ex.id) && <><ExerciseMedia ex={ex} />{!compact && <ExerciseFrames ex={ex} />}</>}
+      {ex.ret ? <p className="rounded-2xl bg-raised px-3 py-3 text-sm">Este ejercicio ya no está en el catálogo. Tu historial con él se conserva; puedes sustituirlo por otro.</p>
+        : <ExerciseVideo ex={ex} fotos={<><ExerciseMedia ex={ex} />{!compact && <ExerciseFrames ex={ex} />}</>} />}
       <div className="flex flex-wrap gap-2 text-xs font-bold">
         {[LEVEL[ex.lv], EQUIP[ex.eq], CATEGORY[ex.c], MECH[ex.m], FORCE[ex.f]].filter(Boolean).map((t) => <span key={t} className="rounded-full bg-raised px-3 py-1.5">{t}</span>)}
       </div>
@@ -38,12 +37,12 @@ export function ExerciseInfo({ ex, compact }: { ex: Exercise; compact?: boolean 
           </ul>
         </div>
       </Card>
-      <Card>
+      {!ex.ret && <Card>
         <h2 className="font-extrabold">Ejecución paso a paso</h2>
         {err ? <p className="mt-2 text-sm text-bad" role="alert">No se pudieron cargar las instrucciones. Revisa tu conexión.</p>
           : !steps ? <p className="mt-2 text-sm text-mute" role="status">Cargando…</p>
           : <ol className="mt-3 space-y-3">{steps.map((s, i) => <li key={i} className="flex gap-3 text-[15px] leading-relaxed"><span className="num grid size-7 shrink-0 place-items-center rounded-full bg-raised text-sm font-bold">{i + 1}</span><span>{s}</span></li>)}</ol>}
-      </Card>
+      </Card>}
     </div>
   )
 }
@@ -52,7 +51,7 @@ export default function ExerciseDetail() {
   const { id } = useParams(); const nav = useNavigate()
   const { items, ready, error } = useCatalog()
   const profile = useProfile()!, sessions = useSessions()
-  const ex = items.find((x) => x.id === id)
+  const ex = ready && id ? exById(id) : undefined
   const hist = useMemo(() => (ex ? exerciseHistory(sessions, ex.id) : []), [sessions, ex])
   const alts = useMemo(() => (ex ? alternatives(ex, items, profile.equipment, new Set(), 4) : []), [ex, items, profile.equipment])
   const back = <button onClick={() => nav(-1)} aria-label="Volver" className="grid size-11 shrink-0 place-items-center rounded-full bg-raised"><ArrowLeft size={20} /></button>

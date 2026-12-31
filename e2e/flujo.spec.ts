@@ -96,9 +96,9 @@ test('flujo crítico: onboarding → entrenar → registrar → persistir → fi
 test('explorar: búsqueda, filtros, mapa muscular y detalle', async ({ page }) => {
   await onboard(page)
   await page.getByRole('link', { name: 'Explorar', exact: true }).click()
-  await expect(page.getByText('868 ejercicios')).toBeVisible()
+  await expect(page.getByText('633 ejercicios')).toBeVisible()
   await page.getByLabel('Buscar ejercicio').fill('sentadilla barra')
-  await expect(page.getByText(/^\d+ ejercicios$/)).not.toHaveText('868 ejercicios')
+  await expect(page.getByText(/^\d+ ejercicios$/)).not.toHaveText('633 ejercicios')
   await expect(page.getByRole('link', { name: /Sentadilla con barra/ }).first()).toBeVisible()
   await shot(page, '06-explorar')
   await page.getByLabel('Buscar ejercicio').fill('zzzz')
@@ -173,7 +173,7 @@ test('sin conexión: la app abre y permite registrar un entrenamiento', async ({
   await page.getByLabel(/Peso serie 1/).first().fill('50')
   await page.getByRole('button', { name: 'Completar serie 1' }).first().click()
   await expect(page.getByRole('timer', { name: 'Descanso' })).toBeVisible()
-  await page.goto('/explore'); await expect(page.getByText('868 ejercicios')).toBeVisible()
+  await page.goto('/explore'); await expect(page.getByText('633 ejercicios')).toBeVisible()
   await context.setOffline(false)
 })
 
@@ -277,7 +277,7 @@ test('entreno libre: agregar varios ejercicios seguidos sin que el selector se c
   await expect(page.locator('section')).toHaveCount(1)
 })
 
-test('animación esquemática: se muestra y se mueve en los ejercicios que la tienen', async ({ page }) => {
+test('video 3D: se reproduce, queda guardado sin conexión y, si falta, se ven las fotos', async ({ page }) => {
   await onboard(page)
   await page.goto('/explore/Barbell_Squat')
   // Video 3D: carga, avanza y queda guardado para usarse sin conexión
@@ -288,27 +288,15 @@ test('animación esquemática: se muestra y se mueve en los ejercicios que la ti
   await page.screenshot({ path: 'docs/capturas/20-video-3d.png' })
   await page.evaluate(() => navigator.serviceWorker.ready); await page.reload(); await expect(vid).toBeVisible({ timeout: 15_000 })
   await expect.poll(() => page.evaluate(async () => !!(await caches.match('/media/3d/Barbell_Squat.mp4?v=1')))).toBe(true)
-  await page.context().setOffline(true); await page.reload(); await expect(vid).toBeVisible({ timeout: 15_000 }); await page.context().setOffline(false)
-  // Sin video 3D sigue el esquema 2D
-  await page.goto('/explore/Leg_Press')
-  const fig = page.getByLabel(/Esquema animado de/)
-  await expect(fig).toBeVisible()
-  await expect(page.getByText('Clave técnica:')).toBeVisible()
-  const hip = () => fig.locator('svg circle').first().getAttribute('cy')
-  const y1 = await hip(); await page.waitForTimeout(700); const y2 = await hip()
-  expect(y1).not.toBe(y2) // la cadera cambia de altura: está animando
-  await page.waitForTimeout(300); await page.screenshot({ path: 'docs/capturas/18-animacion.png' })
-  // Un ejercicio animado por plantilla de patrón de movimiento
-  await page.goto('/explore/Bent-Arm_Dumbbell_Pullover')
-  await expect(page.getByLabel(/Esquema animado de/)).toBeVisible()
-  // Un ejercicio de plano frontal usa la vista de frente
-  await page.goto('/explore/Dumbbell_Side_Bend')
-  await expect(page.getByLabel(/Esquema animado de/)).toBeVisible()
-  await expect(page.getByText('Vista de frente.')).toBeVisible()
-  await page.waitForTimeout(900); await page.screenshot({ path: 'docs/capturas/19-animacion-frente.png' })
-  // Un ejercicio sin animación (isométrico) sigue mostrando solo sus fotos
+  await page.context().setOffline(true); await page.reload(); await expect(vid).toBeVisible({ timeout: 15_000 }); // Sin conexión y sin haberlo visto antes: caen las fotos, no una pantalla vacía
+  await page.goto('/explore/Dumbbell_Lunges'); await expect(page.getByText('Clave técnica:')).toBeVisible(); await expect(page.locator('video')).toHaveCount(0); await expect(page.getByText('Cargando video…')).toHaveCount(0)
+  await page.context().setOffline(false)
+  // Un retirado del catálogo no aparece al buscar, pero una rutina o historial viejo aún puede abrirlo
+  await page.goto('/explore'); await page.getByLabel('Buscar ejercicio').fill('walking lunge'); await expect(page.getByText('Sin resultados')).toBeVisible()
+  await page.goto('/explore/Bodyweight_Walking_Lunge'); await expect(page.getByText('ya no está en el catálogo')).toBeVisible()
+  // Un ejercicio sin video muestra sus fotos
   await page.goto('/explore/Plank')
   await expect(page.getByRole('heading', { name: 'Ejecución paso a paso' })).toBeVisible()
-  await expect(page.getByLabel(/Esquema animado de/)).toHaveCount(0)
+  await expect(page.locator('video')).toHaveCount(0)
   await expect(page.getByAltText(/: posición inicial y final/)).toBeVisible()
 })

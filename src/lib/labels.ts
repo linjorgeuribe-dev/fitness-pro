@@ -13,7 +13,7 @@ export const EQUIP: Record<Equip, string> = {
   band: 'Bandas elásticas', body: 'Peso corporal', ezbar: 'Barra EZ', medball: 'Balón medicinal', ball: 'Fitball',
   foam: 'Rodillo de espuma', other: 'Otro equipo',
 }
-export const EQUIPS = Object.keys(EQUIP) as Equip[]
+export const EQUIPS = (Object.keys(EQUIP) as Equip[]).filter((x) => x !== 'foam') // ya no hay ejercicios con rodillo
 
 export const GOAL: Record<Goal, string> = {
   hypertrophy: 'Ganar masa muscular', strength: 'Aumentar fuerza', fatloss: 'Reducir grasa corporal',
@@ -22,8 +22,7 @@ export const GOAL: Record<Goal, string> = {
 }
 export const LEVEL = { 1: 'Principiante', 2: 'Intermedio', 3: 'Avanzado' } as const
 export const CATEGORY: Record<string, string> = {
-  strength: 'Fuerza', stretching: 'Estiramiento', plyometrics: 'Pliometría', powerlifting: 'Powerlifting',
-  'olympic weightlifting': 'Halterofilia', strongman: 'Strongman', cardio: 'Cardio',
+  strength: 'Fuerza', powerlifting: 'Powerlifting', 'olympic weightlifting': 'Halterofilia',
 }
 export const FORCE: Record<string, string> = { push: 'Empuje', pull: 'Tirón', static: 'Isométrico' }
 export const MECH: Record<string, string> = { compound: 'Multiarticular', isolation: 'Aislamiento' }

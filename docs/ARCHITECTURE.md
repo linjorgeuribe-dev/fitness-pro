@@ -29,7 +29,7 @@ En el gimnasio la señal falla. Si el registro depende de un servidor, se pierde
 | `engine/calc` | 1RM (Epley), discos, kg↔lb |
 
 ## Carga y rendimiento
-Rutas con `lazy()`; catálogo (184 kB JSON, 868 ejercicios) separado de instrucciones (590 kB, se pide al abrir un detalle); fotos WebP 480 px (~14 kB) con `loading="lazy"`.
+Rutas con `lazy()`; catálogo (184 kB JSON, 633 ejercicios) separado de instrucciones (590 kB, se pide al abrir un detalle); fotos WebP 480 px (~14 kB) con `loading="lazy"`.
 
 ## Plataformas
 Android, iPhone, tablet y escritorio vía navegador; instalable donde el navegador soporta PWA. Una app nativa (Capacitor) solo hace falta para HealthKit/Health Connect — ver `ROADMAP.md`.

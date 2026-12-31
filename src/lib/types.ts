@@ -8,6 +8,7 @@ export type Level = 1 | 2 | 3
 export interface Exercise {
   id: string; n: string; e: string; eq: Equip; lv: Level
   f: string; m: string; c: string; p: Muscle[]; s: Muscle[]; g: number; tr: 0 | 1
+  ret?: 1 // retirado del catálogo: solo se conserva para leer rutinas e historial viejos
 }
 
 export interface Profile {

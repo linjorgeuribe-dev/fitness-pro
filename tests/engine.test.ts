@@ -15,7 +15,7 @@ const ALL: Equip[] = ['barbell', 'dumbbell', 'cable', 'machine', 'kettlebell', '
 
 describe('catálogo', () => {
   it('tiene ids únicos, músculo principal e instrucciones', () => {
-    expect(catalog.length).toBeGreaterThan(800)
+    expect(catalog.length).toBe(633)
     expect(new Set(catalog.map((x) => x.id)).size).toBe(catalog.length)
     for (const x of catalog) { expect(x.p.length).toBeGreaterThan(0); expect(instr[x.id]?.length ?? 0, x.id).toBeGreaterThan(0) }
   })

@@ -9,7 +9,7 @@ export function loadCatalog(): Promise<Exercise[]> {
   cache ??= fetch('/data/exercises.json').then((r) => {
     if (!r.ok) throw new Error('No se pudo cargar el catálogo')
     return r.json()
-  }).then((d) => { byId = new Map(d.items.map((x: Exercise) => [x.id, x])); return d.items as Exercise[] })
+  }).then((d) => { byId = new Map([...(d.retired ?? []), ...d.items].map((x: Exercise) => [x.id, x])); return d.items as Exercise[] })
     .catch((e) => { cache = null; throw e })
   return cache
 }
@@ -17,6 +17,7 @@ export function loadInstructions() {
   instr ??= fetch('/data/instructions.json').then((r) => r.json()).catch((e) => { instr = null; throw e })
   return instr
 }
+/** Incluye los retirados del catálogo, para que rutinas e historial viejos conserven nombre y músculos. */
 export const exById = (id: string) => byId?.get(id)
 export const imgUrl = (id: string, i: 0 | 1) => `/media/ex/${id}/${i}.webp?v=2` // v=2: fotos con tratamiento; cambia la URL para saltar la caché de un año
 
