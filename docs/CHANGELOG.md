@@ -1,4 +1,7 @@
 # Cambios
+## 0.10.1 — 2026-12-30
+- La ficha y la ayuda durante el entrenamiento ya no muestran las fotos cuando el ejercicio tiene video 3D. Los demás conservan sus fotos, y las miniaturas de las listas no cambian.
+
 ## 0.10.0 — 2026-12-30
 - **Videos 3D (tanda 1)**: press de banca, sentadilla, curl, press de hombro, remo, peso muerto, lagartija y tríceps. Modelo 3D con músculos marcados, 6 s en bucle, 720×720. 140 videos para 149 ejercicios (índice en `src/anim/videos.json`).
 - Donde hay video reemplaza al esquema 2D; si no carga, el esquema sigue como respaldo. Un video visto queda guardado para usarse sin conexión.

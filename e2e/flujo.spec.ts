@@ -284,6 +284,7 @@ test('animación esquemática: se muestra y se mueve en los ejercicios que la ti
   const vid = page.locator('video'); await expect(vid).toBeVisible({ timeout: 15_000 })
   await expect.poll(() => vid.evaluate((v: HTMLVideoElement) => v.currentTime), { timeout: 10_000 }).toBeGreaterThan(0.5)
   expect(await vid.evaluate((v: HTMLVideoElement) => Math.round(v.duration * 10) / 10)).toBeCloseTo(6.1, 0)
+  await expect(page.getByAltText(/: posición /)).toHaveCount(0) // con video ya no se muestran las fotos
   await page.screenshot({ path: 'docs/capturas/20-video-3d.png' })
   await page.evaluate(() => navigator.serviceWorker.ready); await page.reload(); await expect(vid).toBeVisible({ timeout: 15_000 })
   await expect.poll(() => page.evaluate(async () => !!(await caches.match('/media/3d/Barbell_Squat.mp4?v=1')))).toBe(true)
@@ -309,4 +310,5 @@ test('animación esquemática: se muestra y se mueve en los ejercicios que la ti
   await page.goto('/explore/Plank')
   await expect(page.getByRole('heading', { name: 'Ejecución paso a paso' })).toBeVisible()
   await expect(page.getByLabel(/Esquema animado de/)).toHaveCount(0)
+  await expect(page.getByAltText(/: posición inicial y final/)).toBeVisible()
 })

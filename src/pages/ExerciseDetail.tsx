@@ -10,7 +10,7 @@ import { e1rm } from '../engine/calc'
 import { alternatives } from '../engine/generator'
 import { Card, Empty, Page } from '../components/ui'
 import { ExerciseFrames, ExerciseMedia } from '../components/ExerciseMedia'
-import { ExerciseAnimation } from '../anim/ExerciseAnimation'
+import { ExerciseAnimation, videoUrl } from '../anim/ExerciseAnimation'
 import { BodyMap } from '../components/BodyMap'
 import { LineChart } from '../components/Charts'
 import { ExerciseRow } from './Explore'
@@ -23,8 +23,8 @@ export function ExerciseInfo({ ex, compact }: { ex: Exercise; compact?: boolean 
   return (
     <div className="space-y-4">
       <ExerciseAnimation ex={ex} />
-      <ExerciseMedia ex={ex} />
-      {!compact && <ExerciseFrames ex={ex} />}
+      {/* Con video 3D las fotos sobran; sin conexión y sin video guardado queda el esquema 2D. */}
+      {!videoUrl(ex.id) && <><ExerciseMedia ex={ex} />{!compact && <ExerciseFrames ex={ex} />}</>}
       <div className="flex flex-wrap gap-2 text-xs font-bold">
         {[LEVEL[ex.lv], EQUIP[ex.eq], CATEGORY[ex.c], MECH[ex.m], FORCE[ex.f]].filter(Boolean).map((t) => <span key={t} className="rounded-full bg-raised px-3 py-1.5">{t}</span>)}
       </div>
