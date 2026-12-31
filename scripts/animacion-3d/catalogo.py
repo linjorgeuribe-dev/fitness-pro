@@ -103,9 +103,14 @@ def cargar():
     for x in L:
         if x['id'] in OMITE: om.append((x['id'], OMITE[x['id']])); continue
         k = config(x); p, s = [Z[m] for m in x['p'] if m in Z], [Z[m] for m in x['s'] if m in Z]; key = json.dumps([k, p, sorted(s)], sort_keys=True); V.setdefault(key, dict(k=k, p=p, s=s, ids=[]))['ids'].append(x['id'])
-    import catalogo2; W = {}   # tanda 2, siempre después de la 1 para no mover su numeración
-    for x in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lista2.json'), encoding='utf-8')):
-        k = dict(catalogo2.CFG[x['id']], t=2); p, s = [Z[m] for m in x['p'] if m in Z], [Z[m] for m in x['s'] if m in Z]; key = json.dumps([k, p, sorted(s)], sort_keys=True); W.setdefault(key, dict(k=k, p=p, s=s, ids=[]))['ids'].append(x['id'])
-    return list(V.values()) + list(W.values()), om + list(catalogo2.OMITE2.items())
+    # tandas 2 y 3, siempre después de las anteriores para no mover su numeración
+    import catalogo2, catalogo3; L = list(V.values()); A = os.path.dirname(os.path.abspath(__file__))
+    for t, cfg in ((2, catalogo2.CFG), (3, catalogo3.CFG)):
+        W = {}
+        for x in json.load(open(os.path.join(A, f'lista{t}.json'), encoding='utf-8')):
+            k = dict(cfg[x['id']], t=t); p, s = [Z[m] for m in x['p'] if m in Z], [Z[m] for m in x['s'] if m in Z]; key = json.dumps([k, p, sorted(s)], sort_keys=True); W.setdefault(key, dict(k=k, p=p, s=s, ids=[]))['ids'].append(x['id'])
+        L += list(W.values())
+    hechos = {i for v in L for i in v['ids']}; return L, [q for q in om + list(catalogo2.OMITE2.items()) + list(catalogo3.OMITE3.items()) if q[0] not in hechos]
+
 if __name__ == '__main__':
     v, om = cargar(); print(len(v), 'videos', sum(len(x['ids']) for x in v), 'ejercicios', len(om), 'omitidos'); print(len({json.dumps(x['k'], sort_keys=True) for x in v}), 'movimientos')

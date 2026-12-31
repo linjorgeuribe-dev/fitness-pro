@@ -78,7 +78,9 @@ class Ej2(Ej):
             for sd, g in sg_.items(): err.append(c.pierna(sd, V((g * .15, -.545, .30)), rot(X, -76), V((g * .15, -.1, 1)))[1])
         elif p == 'prono':
             R = s.R; th = e.get('ang', 15); c.tronco(s.pel, R, R, R, R, rot(X, 90 - th - 10), rot(X, 90 - th - 22))
-            for sd, g in sg_.items(): t, Rf, Rb = s.pie_en(sd, V((g * .17, s.pel.y + e.get('dp', .60), .02)), 58, 4); err.append(c.pierna(sd, t, Rf, V((g * .2, -.5, -1)), Rb)[1])
+            if e.get('apoyo_pies'): return_ = [err.append(c.pierna(sd, s.pel + V((g * .13, .865, -.045)), rot(X, 160), V((0, -.1, -1)))[1]) for sd, g in sg_.items()]
+            else:
+             for sd, g in sg_.items(): t, Rf, Rb = s.pie_en(sd, V((g * .17, s.pel.y + e.get('dp', .60), .02)), 58, 4); err.append(c.pierna(sd, t, Rf, V((g * .2, -.5, -1)), Rb)[1])
         elif p == 'bisagra-sent':
             R = rot(X, e.get('incl', 72)); c.tronco(s.pel, rot(X, 34), R, R, R, rot(X, e.get('incl', 72) * .85), rot(X, e.get('incl', 72) * .75))
             for sd, g in sg_.items(): err.append(c.pierna(sd, V((g * .11, -.34, H['foot_l'].z)), rot(Zv, g * 4), V((g * .05, -.6, 1)))[1])
@@ -103,7 +105,7 @@ class Ej2(Ej):
             sg = sg_[sd]; u = U[sd]; az = e.get('alza', (0, 0)); h = s.homb(sd, lerp(*az, u) if sd in s.lados() else 0)
             if sd not in s.lados(): err.append(s.apoyo(sd)); continue
             rr = e.get('r', (.985, .985)); Lw = L * lerp(*rr, u); via = e.get('via'); a, b = e['d0'], e['d1']; d = giro(a, b, u) if not via else (giro(a, via, u * 2) if u < .5 else giro(via, b, u * 2 - 1)); d = s.ajuste_x(esp(d, sg), h, sg, Lw)
-            po = esp(giro(e['polo'][0], e['polo'][1], u), sg); k = esp(giro(e['pul'][0], e['pul'][1], u), sg); mu = h + d * Lw; cod, w = ik(h, mu, l1, l2, po); err.append(s.poner_mano(sd, mu, w - cod, k, po))
+            po = esp(giro(e['polo'][0], e['polo'][1], u), sg); k = esp(giro(e['pul'][0], e['pul'][1], u), sg); mu = h + d * Lw; cod, w = ik(h, mu, l1, l2, po); k = k if not e.get('palma3') else (V(e['palma3']).cross(w - cod) if sg > 0 else (w - cod).cross(V(e['palma3']))); err.append(s.poner_mano(sd, mu, w - cod, k, po))
         return err
     def a_codo(s, U):
         """Brazo fijo (br) y antebrazo que gira en el codo de d0 a d1. tipo de agarre fijo o interpolado, o pulgar explícito."""
