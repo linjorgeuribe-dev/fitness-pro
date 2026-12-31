@@ -7,6 +7,7 @@ from mathutils import Vector
 from bpy_extras.object_utils import world_to_camera_view
 import cuerpo, movimientos, catalogo
 from movimientos import *
+from tanda2 import Ej2
 ARG = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
 def gpu():
     try:
@@ -20,7 +21,7 @@ def gpu():
                 return ds[0].name
     except Exception as x: print('GPU no disponible:', x)
 def escena(v, r, muestras):
-    bpy.ops.wm.read_factory_settings(use_empty=True); movimientos._M.clear(); s = bpy.context.scene; c = Cuerpo(v['p'], v['s']); k = dict(v['k']); e = Ej(c, v['p'], v['s'], **k)
+    bpy.ops.wm.read_factory_settings(use_empty=True); movimientos._M.clear(); s = bpy.context.scene; c = Cuerpo(v['p'], v['s']); k = dict(v['k']); e = (Ej2 if k.pop('t', 1) == 2 else Ej)(c, v['p'], v['s'], **k)
     bpy.ops.mesh.primitive_plane_add(size=60); piso = bpy.context.object; piso.is_shadow_catcher = True
     s.world = bpy.data.worlds.new('w'); bg = s.world.node_tree.nodes['Background']; bg.inputs[0].default_value = (.020, .023, .029, 1); bg.inputs[1].default_value = 1.2
     d = V(CAMARAS[k.get('cam') or 'frente']); esp = -1 if d.y > 0 else 1
@@ -33,8 +34,8 @@ def escena(v, r, muestras):
     fijos = [o for o in s.objects if o.type in ('MESH', 'CURVE') and o != piso and o.name not in ('cuerpo', 'short') and not o.name.startswith('helper')]; pts = []
     for u in (0, .5, 1):
         e.pose(c, u); c.aplicar(); bpy.context.view_layer.update(); pts += [c.G[b].translation for b in c.G] + [c.G['head'].translation + c.G['head'].to_3x3() @ Vector((0, .2, 0))]
-        pts += [o.matrix_world @ Vector(q) for o in fijos if not o.name.startswith('Torus') and 'riel' not in o for q in o.bound_box]
-    pts = [V(p) for p in pts if -.05 < p.z < 2.25]; mn = [min(p[i] for p in pts) for i in range(3)]; mx = [max(p[i] for p in pts) for i in range(3)]; cen = V([(a + b) / 2 for a, b in zip(mn, mx)])
+        pts += [o.matrix_world @ Vector(q) for o in fijos if not o.name.startswith('Torus') and 'riel' not in o and 'fuera' not in o for q in o.bound_box]
+    pts = [V(p) for p in pts if -.05 < p.z < k.get('zmax', 2.25)]; mn = [min(p[i] for p in pts) for i in range(3)]; mx = [max(p[i] for p in pts) for i in range(3)]; cen = V([(a + b) / 2 for a, b in zip(mn, mx)])
     bpy.ops.object.camera_add(); cam = bpy.context.object; s.camera = cam; cam.data.lens = 60; dist = 5.2
     for _ in range(4):
         cam.location = cen + d.normalized() * dist; cam.rotation_euler = (cen - cam.location).to_track_quat('-Z', 'Y').to_euler(); bpy.context.view_layer.update(); q = [world_to_camera_view(s, cam, p) for p in pts]
