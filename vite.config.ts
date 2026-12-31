@@ -37,6 +37,11 @@ export default defineConfig({
             handler: 'CacheFirst',
             options: { cacheName: 'ex-media-v2', expiration: { maxEntries: 2000, maxAgeSeconds: 60 * 60 * 24 * 180 } },
           },
+          {
+            urlPattern: ({ url }) => url.pathname.startsWith('/media/3d/'),
+            handler: 'CacheFirst',
+            options: { cacheName: 'video-3d-v1', cacheableResponse: { statuses: [200] }, expiration: { maxEntries: 400, maxAgeSeconds: 60 * 60 * 24 * 180 } },
+          },
         ],
       },
     }),

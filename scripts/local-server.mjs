@@ -7,7 +7,7 @@ import { memoryDb } from '../server/pglite-db.ts'
 
 const port = Number(process.argv[2] ?? 4173), root = new URL('../dist/', import.meta.url).pathname
 const db = await memoryDb()
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json', '.txt': 'text/plain' }
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.mp4': 'video/mp4', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json', '.txt': 'text/plain' }
 
 createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host}`)

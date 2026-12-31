@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'vitest'
-import { readFileSync, mkdirSync, writeFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, mkdirSync, writeFileSync } from 'node:fs'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { MOVES, type Move } from '../src/anim/moves'
 import { buildMove, templateFor, TEMPLATE_NAMES, EXACT_NAMES } from '../src/anim/templates'
 import { FLOOR, LEN, angleAt, dist, mix, phase, solve, type Limb } from '../src/anim/rig'
 import { Figure } from '../src/anim/Figure'
 import { FigureFront, FRONT_NAMES, buildFront, frontFor, mixFront, solveFront, type FL } from '../src/anim/front'
+import VIDEOS from '../src/anim/videos.json'
+import { videoUrl } from '../src/anim/ExerciseAnimation'
 import type { Exercise } from '../src/lib/types'
 
 const catalog: Exercise[] = JSON.parse(readFileSync('public/data/exercises.json', 'utf8')).items
@@ -98,6 +100,12 @@ describe('animaciones esquemáticas', () => {
     const co = at('Cable_Crossover', 1); expect(co.sh[0].end[0] - co.sh[1].end[0]).toBeLessThan(20)                      // las manos se juntan
     expect(at('Dumbbell_Side_Bend', 0).head[0]).toBeGreaterThan(at('Dumbbell_Side_Bend', 1).head[0] + 12)               // el tronco se inclina
     expect(at('Plie_Dumbbell_Squat', 1).hip[1]).toBeGreaterThan(at('Plie_Dumbbell_Squat', 0).hip[1] + 20)
+  })
+  it('videos 3D: cada entrada apunta a un archivo real y a un ejercicio del catálogo', () => {
+    const usados = new Set(Object.values(VIDEOS))
+    for (const [id, v] of Object.entries(VIDEOS)) { expect(by.has(id), id).toBe(true); expect(existsSync(`public/media/3d/${v}.mp4`), v).toBe(true); expect(MOVES[id] ?? buildMove(by.get(id)!) ?? buildFront(by.get(id)!), id).toBeTruthy() } // el 2D sigue como respaldo
+    for (const f of readdirSync('public/media/3d')) expect(usados.has(f.replace('.mp4', '')), f).toBe(true)
+    expect(videoUrl('Plank')).toBeNull(); expect(videoUrl('Barbell_Squat')).toMatch(/^\/media\/3d\//)
   })
   it('recorridos con sentido biomecánico', () => {
     const at = (id: string, t: number) => solve(mix(MOVES[id].a, MOVES[id].b, t))

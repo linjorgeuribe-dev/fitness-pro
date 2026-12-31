@@ -280,6 +280,16 @@ test('entreno libre: agregar varios ejercicios seguidos sin que el selector se c
 test('animación esquemática: se muestra y se mueve en los ejercicios que la tienen', async ({ page }) => {
   await onboard(page)
   await page.goto('/explore/Barbell_Squat')
+  // Video 3D: carga, avanza y queda guardado para usarse sin conexión
+  const vid = page.locator('video'); await expect(vid).toBeVisible({ timeout: 15_000 })
+  await expect.poll(() => vid.evaluate((v: HTMLVideoElement) => v.currentTime), { timeout: 10_000 }).toBeGreaterThan(0.5)
+  expect(await vid.evaluate((v: HTMLVideoElement) => Math.round(v.duration * 10) / 10)).toBeCloseTo(6.1, 0)
+  await page.screenshot({ path: 'docs/capturas/20-video-3d.png' })
+  await page.evaluate(() => navigator.serviceWorker.ready); await page.reload(); await expect(vid).toBeVisible({ timeout: 15_000 })
+  await expect.poll(() => page.evaluate(async () => !!(await caches.match('/media/3d/Barbell_Squat.mp4?v=1')))).toBe(true)
+  await page.context().setOffline(true); await page.reload(); await expect(vid).toBeVisible({ timeout: 15_000 }); await page.context().setOffline(false)
+  // Sin video 3D sigue el esquema 2D
+  await page.goto('/explore/Leg_Press')
   const fig = page.getByLabel(/Esquema animado de/)
   await expect(fig).toBeVisible()
   await expect(page.getByText('Clave técnica:')).toBeVisible()
@@ -288,7 +298,7 @@ test('animación esquemática: se muestra y se mueve en los ejercicios que la ti
   expect(y1).not.toBe(y2) // la cadera cambia de altura: está animando
   await page.waitForTimeout(300); await page.screenshot({ path: 'docs/capturas/18-animacion.png' })
   // Un ejercicio animado por plantilla de patrón de movimiento
-  await page.goto('/explore/Pushups')
+  await page.goto('/explore/Wide-Grip_Lat_Pulldown')
   await expect(page.getByLabel(/Esquema animado de/)).toBeVisible()
   // Un ejercicio de plano frontal usa la vista de frente
   await page.goto('/explore/Side_Lateral_Raise')

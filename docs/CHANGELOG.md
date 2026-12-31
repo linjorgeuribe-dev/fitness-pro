@@ -1,4 +1,9 @@
 # Cambios
+## 0.10.0 — 2026-12-30
+- **Videos 3D (tanda 1)**: press de banca, sentadilla, curl, press de hombro, remo, peso muerto, lagartija y tríceps. Modelo 3D con músculos marcados, 6 s en bucle, 720×720. El número exacto está en `src/anim/videos.json`.
+- Donde hay video reemplaza al esquema 2D; si no carga, el esquema sigue como respaldo. Un video visto queda guardado para usarse sin conexión.
+- Producción reproducible en `scripts/animacion-3d/` (Blender + cuerpo CC0 de MPFB/MakeHuman); `scripts/indice-3d.py` actualiza el índice.
+
 ## 0.9.0 — 2026-11-27
 - **435 de 868 ejercicios con animación** (antes 331); en fuerza y powerlifting, 435 de 615.
 - Perfil: 24 plantillas nuevas (curls de muñeca con mano articulada, crunch con piernas elevadas, navaja, encogimiento sentado, press con impulso y thruster, press de pecho en polea de pie, pull through, glute-ham, hiperextensión inversa, peso muerto a una pierna, sentadilla búlgara, sentadilla de rodillas, sentadilla con salto, prensa de pantorrilla, patada de glúteo en cuatro puntos, buenos días sentado, drag curl, curls acostado y en banco inclinado boca abajo, entre otras).
