@@ -1,4 +1,8 @@
 # Cambios
+## 0.11.0 — 2026-12-31
+- **Videos 3D (tanda 2)**: 112 videos nuevos para 114 ejercicios: jalones, dominadas, remo y tríceps en polea, elevaciones, aperturas, cruces, encogimientos, remo al mentón, rotaciones de hombro, curl inclinado, zancadas, búlgara, subidas al cajón, sentadilla frontal, peso muerto rumano y buenos días. En total, 252 videos para 263 ejercicios.
+- Producción por lotes de 8 (`scripts/animacion-3d/producir-tanda-2.bat`): Blender se reinicia y ya no agota la memoria de la tarjeta.
+
 ## 0.10.1 — 2026-12-30
 - La ficha y la ayuda durante el entrenamiento ya no muestran las fotos cuando el ejercicio tiene video 3D. Los demás conservan sus fotos, y las miniaturas de las listas no cambian.
 

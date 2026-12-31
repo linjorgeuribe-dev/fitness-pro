@@ -299,10 +299,10 @@ test('animación esquemática: se muestra y se mueve en los ejercicios que la ti
   expect(y1).not.toBe(y2) // la cadera cambia de altura: está animando
   await page.waitForTimeout(300); await page.screenshot({ path: 'docs/capturas/18-animacion.png' })
   // Un ejercicio animado por plantilla de patrón de movimiento
-  await page.goto('/explore/Wide-Grip_Lat_Pulldown')
+  await page.goto('/explore/Bent-Arm_Dumbbell_Pullover')
   await expect(page.getByLabel(/Esquema animado de/)).toBeVisible()
   // Un ejercicio de plano frontal usa la vista de frente
-  await page.goto('/explore/Side_Lateral_Raise')
+  await page.goto('/explore/Dumbbell_Side_Bend')
   await expect(page.getByLabel(/Esquema animado de/)).toBeVisible()
   await expect(page.getByText('Vista de frente.')).toBeVisible()
   await page.waitForTimeout(900); await page.screenshot({ path: 'docs/capturas/19-animacion-frente.png' })
