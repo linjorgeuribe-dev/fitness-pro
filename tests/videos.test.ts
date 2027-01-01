@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import VIDEOS from '../src/anim/videos.json'
 import CLAVES from '../src/anim/claves.json'
-import { clave, videoUrl } from '../src/anim/ExerciseVideo'
+import PENDIENTES from '../src/anim/pendientes.json'
+import { clave, revisado, videoUrl } from '../src/anim/ExerciseVideo'
 import type { Exercise } from '../src/lib/types'
 
 const data = JSON.parse(readFileSync('public/data/exercises.json', 'utf8')) as { items: Exercise[]; retired: Exercise[] }
@@ -19,6 +20,10 @@ describe('videos 3D', () => {
     for (const id of Object.keys(VIDEOS)) expect(clave(id), id).toBeTruthy()
     for (const id of Object.keys(CLAVES)) expect(ids.has(id), id).toBe(true)
   })
+})
+
+describe('revisión por un entrenador', () => {
+  it('solo se marca pendiente un ejercicio que tiene video', () => { for (const id of PENDIENTES as string[]) { expect(videoUrl(id), id).toBeTruthy(); expect(revisado(id)).toBe(false) } expect(revisado('Barbell_Squat')).toBe(true) })
 })
 
 describe('catálogo de trabajo muscular', () => {

@@ -1,9 +1,12 @@
 import { useEffect, useState } from 'react'
 import VIDEOS from './videos.json'
 import CLAVES from './claves.json'
+import PENDIENTES from './pendientes.json'
 import type { Exercise } from '../lib/types'
 
 export const videoUrl = (id: string): string | null => { const v = (VIDEOS as Record<string, string>)[id]; return v ? `/media/3d/${v}.mp4?v=1` : null }
+/** Un entrenador aprobó el movimiento. Los videos nuevos entran en `pendientes.json` hasta que alguien los revise. */
+export const revisado = (id: string): boolean => !(PENDIENTES as string[]).includes(id)
 export const clave = (id: string): string | undefined => (CLAVES as Record<string, string>)[id]
 
 /** Descarga el video completo (así el service worker puede guardarlo para usarlo sin conexión) y lo entrega como URL local. */
@@ -30,7 +33,7 @@ export function ExerciseVideo({ ex, fotos }: { ex: Exercise; fotos: React.ReactN
     <figure className="overflow-hidden rounded-2xl border border-line">
       {src ? <video src={src} aria-label={`Video 3D de ${ex.n}`} className="aspect-square w-full bg-[#1c2027] object-cover" autoPlay={!still} controls={still} loop muted playsInline onError={fallar} />
         : <div role="status" className="grid aspect-square place-items-center bg-[#1c2027] text-sm text-mute">Cargando video…</div>}
-      <figcaption className="bg-raised px-3 py-2 text-sm">{cue && <><b>Clave técnica:</b> {cue}</>}<span className="mt-1 block text-xs text-mute">Modelo 3D con músculos principales en rojo y secundarios en naranja. Ilustrativo; revisión por un entrenador pendiente.</span></figcaption>
+      <figcaption className="bg-raised px-3 py-2 text-sm">{cue && <><b>Clave técnica:</b> {cue}</>}<span className="mt-1 block text-xs text-mute">Modelo 3D con músculos principales en rojo y secundarios en naranja. {revisado(ex.id) ? 'Movimiento revisado por un entrenador.' : 'Ilustrativo; revisión por un entrenador pendiente.'}</span></figcaption>
     </figure>
   )
 }

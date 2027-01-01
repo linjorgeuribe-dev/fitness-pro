@@ -1,4 +1,8 @@
 # Cambios
+## 0.13.1 — 2027-01-01
+- Los 407 ejercicios con video de las tandas 1 a 3 indican que **un entrenador revisó el movimiento** (aprobación comunicada por el responsable del proyecto). Los videos nuevos entran como pendientes (`src/anim/pendientes.json`) hasta su revisión.
+- **Clave técnica en los 633 ejercicios** (202 nuevas). Las 202 nuevas no han pasado por la revisión del entrenador.
+
 ## 0.13.0 — 2026-12-31
 - **Videos 3D (tanda 3)**: 139 videos nuevos para 144 ejercicios: abdomen, prensa, extensiones y curl de pierna, abductores y aductores, hip thrust y puentes, pantorrilla, máquinas de pecho y hombro, predicador, antebrazo, fondos, remo invertido, pullovers y pesas rusas. En total, 391 videos para 407 de 633 ejercicios.
 
