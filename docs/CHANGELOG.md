@@ -1,4 +1,7 @@
 # Cambios
+## 0.13.0 — 2026-12-31
+- **Videos 3D (tanda 3)**: 139 videos nuevos para 144 ejercicios: abdomen, prensa, extensiones y curl de pierna, abductores y aductores, hip thrust y puentes, pantorrilla, máquinas de pecho y hombro, predicador, antebrazo, fondos, remo invertido, pullovers y pesas rusas. En total, 391 videos para 407 de 633 ejercicios.
+
 ## 0.12.0 — 2026-12-31
 - **Sin animaciones 2D**: se eliminó el maniquí esquemático. Cada ejercicio muestra su video 3D; si aún no tiene, o no carga, muestra sus fotos. La clave técnica se conserva (`src/anim/claves.json`).
 - **Catálogo solo de trabajo muscular**: 633 ejercicios (antes 868). Se retiraron estiramientos, pliometría, cardio, strongman y 16 sueltos de caminar, correr, saltar o equilibrio (`scripts/catalogo-reglas.py`). Se conserva la fuerza con peso corporal y las zancadas con carga.
