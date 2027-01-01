@@ -35,7 +35,7 @@ class Ej2(Ej):
             t = .48; s.pel = V((0, .10, t + .105)); caja((0, .10, t - .04), (.34, .36, .08), 'tapiz', bisel=.025); caja((0, .10, .21), (.07, .07, .40), 'tubo', bisel=.008); caja((0, .10, .02), (.5, .10, .04), 'tubo', bisel=.008); caja((0, -.28, .02), (.07, .76, .04), 'tubo', bisel=.008)
             setattr(cil(.055, .56, 'tapiz'), 'location', (0, -.20, t + .185)); caja((0, -.36, .33), (.05, .05, .62), 'tubo', bisel=.008); caja((0, -.28, .655), (.05, .2, .05), 'tubo', bisel=.008)
         elif p == 'remo-sent':
-            t = .34; s.pel = V((0, .30, t + .105)); caja((0, .22, t - .04), (.32, .62, .08), 'tapiz', bisel=.025); caja((0, -.32, .17), (.07, 1.5, .06), 'tubo', bisel=.008); [caja((0, y, .1), (.4, .07, .2), 'tubo', bisel=.008) for y in (.42,)]
+            t = .34; u4 = e.get('sube4', 0); u4 and caja((0, .26, t + u4 / 2), (.32, .42, u4), 'caja', bisel=.012); s.pel = V((0, .30, t + .105 + u4)); caja((0, .22, t - .04), (.32, .62, .08), 'tapiz', bisel=.025); caja((0, -.32, .17), (.07, 1.5, .06), 'tubo', bisel=.008); [caja((0, y, .1), (.4, .07, .2), 'tubo', bisel=.008) for y in (.42,)]
             [caja((g * .15, -.645, .33), (.15, .03, .30), 'caja', rot(X, -14), .01) for g in (1, -1)]; caja((0, -.68, .20), (.42, .05, .05), 'tubo', bisel=.008)
         elif p == 'prono':
             th = e.get('ang', 15); s.R = rot(X, 90 - th); s.pel = V((0, .36, e.get('zp', .66))); n = s.R @ V((0, -1, 0)); q = s.pel + s.R @ V((0, -(s.frente(1.15) + .035), .27)); s.pad = q; caja(q, (.27, .08, .78), 'tapiz', s.R, .025); caja(q + n * .065, (.06, .05, .66), 'tubo', s.R, .008)
@@ -115,7 +115,7 @@ class Ej2(Ej):
             if sd not in s.lados(): err.append(s.apoyo(sd)); continue
             b2 = e.get('br1', e['br']); br = esp(giro(e['br'], b2, u), sg); mu = h + br * l1; d = s.ajuste_x(esp(giro(e['d0'], e['d1'], u), sg), mu, sg, l2); f = V((0, d.y, d.z)).normalized() if e.get('gw') is not None else d
             if 'pul' in e: k = esp(giro(e['pul'][0], e['pul'][1], u), sg)
-            else: ti = lerp(*e['tipo'], suave(min(1, u * 1.7))); a = math.radians(90 * ti); k = -X * sg * math.cos(a) + f.cross(X) * math.sin(a)
+            else: ti = lerp(*e['tipo'], suave(min(1, u * 1.7))) if not e.get('tipo3') else s.z3; a = math.radians(90 * ti); k = -X * sg * math.cos(a) + f.cross(X) * math.sin(a)
             err.append(s.poner_mano(sd, mu + d * l2, f, k, mu - (h + (mu + d * l2)) / 2 if (mu - (h + (mu + d * l2)) / 2).length > .02 else esp(e.get('pc', (.1, 1, -.1)), sg)))
         return err
     def a_lin(s, U):

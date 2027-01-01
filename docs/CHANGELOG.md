@@ -1,6 +1,8 @@
 # Cambios
 ## 0.13.1 — 2027-01-01
 - Los 407 ejercicios con video de las tandas 1 a 3 indican que **un entrenador revisó el movimiento** (aprobación comunicada por el responsable del proyecto). Los videos nuevos entran como pendientes (`src/anim/pendientes.json`) hasta su revisión.
+- Producción de la **tanda 4** lista (`scripts/animacion-3d/tanda4.py`, `catalogo4.py`, `catalogo4b.py`): 225 videos para los 226 ejercicios que faltan. Los videos aún no se renderizan ni se publican.
+- Ocho claves técnicas corregidas para que describan el ejercicio real (remo medio en barra, buenos días con banda, entre otras).
 - **Clave técnica en los 633 ejercicios** (202 nuevas). Las 202 nuevas no han pasado por la revisión del entrenador.
 
 ## 0.13.0 — 2026-12-31

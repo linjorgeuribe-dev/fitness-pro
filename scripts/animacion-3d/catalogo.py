@@ -104,8 +104,8 @@ def cargar():
         if x['id'] in OMITE: om.append((x['id'], OMITE[x['id']])); continue
         k = config(x); p, s = [Z[m] for m in x['p'] if m in Z], [Z[m] for m in x['s'] if m in Z]; key = json.dumps([k, p, sorted(s)], sort_keys=True); V.setdefault(key, dict(k=k, p=p, s=s, ids=[]))['ids'].append(x['id'])
     # tandas 2 y 3, siempre después de las anteriores para no mover su numeración
-    import catalogo2, catalogo3; L = list(V.values()); A = os.path.dirname(os.path.abspath(__file__))
-    for t, cfg in ((2, catalogo2.CFG), (3, catalogo3.CFG)):
+    import catalogo2, catalogo3, catalogo4b; L = list(V.values()); A = os.path.dirname(os.path.abspath(__file__))
+    for t, cfg in ((2, catalogo2.CFG), (3, catalogo3.CFG), (4, catalogo4b.CFG)):
         W = {}
         for x in json.load(open(os.path.join(A, f'lista{t}.json'), encoding='utf-8')):
             k = dict(cfg[x['id']], t=t); p, s = [Z[m] for m in x['p'] if m in Z], [Z[m] for m in x['s'] if m in Z]; key = json.dumps([k, p, sorted(s)], sort_keys=True); W.setdefault(key, dict(k=k, p=p, s=s, ids=[]))['ids'].append(x['id'])

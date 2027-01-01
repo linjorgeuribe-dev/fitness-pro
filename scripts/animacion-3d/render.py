@@ -9,6 +9,7 @@ import cuerpo, movimientos, catalogo
 from movimientos import *
 from tanda2 import Ej2
 from tanda3 import Ej3
+from tanda4 import Ej4
 ARG = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
 def gpu():
     try:
@@ -22,7 +23,7 @@ def gpu():
                 return ds[0].name
     except Exception as x: print('GPU no disponible:', x)
 def escena(v, r, muestras):
-    bpy.ops.wm.read_factory_settings(use_empty=True); movimientos._M.clear(); s = bpy.context.scene; c = Cuerpo(v['p'], v['s']); k = dict(v['k']); e = {1: Ej, 2: Ej2, 3: Ej3}[k.pop('t', 1)](c, v['p'], v['s'], **k)
+    bpy.ops.wm.read_factory_settings(use_empty=True); movimientos._M.clear(); s = bpy.context.scene; c = Cuerpo(v['p'], v['s']); k = dict(v['k']); e = {1: Ej, 2: Ej2, 3: Ej3, 4: Ej4}[k.pop('t', 1)](c, v['p'], v['s'], **k)
     bpy.ops.mesh.primitive_plane_add(size=60); piso = bpy.context.object; piso.is_shadow_catcher = True
     s.world = bpy.data.worlds.new('w'); bg = s.world.node_tree.nodes['Background']; bg.inputs[0].default_value = (.020, .023, .029, 1); bg.inputs[1].default_value = 1.2
     d = V(CAMARAS[k.get('cam') or 'frente']); esp = -1 if d.y > 0 else 1
@@ -46,6 +47,8 @@ CUADROS, FPS = int(os.environ.get("CUADROS", 34)), 25
 def pasos(v):
     """Lista de (uIzq, uDer) a renderizar y orden de reproducción (dos repeticiones ≈ 6 s)."""
     n = CUADROS; U = [.5 - .5 * math.cos(math.pi * i / (n - 1)) for i in range(n)]; ida = [0] * 4 + list(range(n)) + [n - 1] * 4 + list(range(n - 1, -1, -1))
+    if v['k'].get('ciclo'): N = n * 2; return [(i / (N - 1), i / (N - 1)) for i in range(N)], (list(range(N)) + [0] * 8) * 2   # un recorrido completo que vuelve al inicio, dos veces
+    if v['k'].get('lento'): N = n * 2; W = [.5 - .5 * math.cos(math.pi * i / (N - 1)) for i in range(N)]; W = [(w + i / (N - 1)) / 2 for i, w in enumerate(W)]; return [(u, u) for u in W], [0] * 6 + list(range(N)) + [N - 1] * 11 + list(range(N - 1, -1, -1))[:67]
     if v['k'].get('alt'): m = [i + n for i in ida]; return [(u, 0) for u in U] + [(0, u) for u in U], ida + m
     return [(u, u) for u in U], ida * 2
 def unir(orden, carpeta, salida, r):
@@ -71,7 +74,7 @@ def main():
         sel = [i for i in range(int(ARG[1]), min(int(ARG[2]), len(vs)))]; os.makedirs(f'{AQUI}/hoja', exist_ok=True); vis = set()
         for i in sel:
             v = vs[i]; s, c, e, G = escena(v, 260, 6); P, _ = pasos(v); er = 0
-            for j, u in enumerate((0, .5, 1)):
+            for j, u in enumerate([float(x) for x in os.environ.get('HU', '0,.5,1').split(',')]):
                 er = max(er, max(abs(x) for x in e.pose(c, u, 0 if v['k'].get('alt') else None))); c.aplicar(); s.render.filepath = f'{AQUI}/hoja/{i:03d}_{j}.png'; bpy.ops.render.render(write_still=True)
             print('HOJA', i, v['ids'][0], 'err', round(er, 3), flush=True)
         return
