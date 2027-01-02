@@ -14,8 +14,9 @@ describe('videos 3D', () => {
   it('cada video indicado existe, es de un ejercicio vigente y no sobra ninguno', () => {
     for (const [id, v] of Object.entries(VIDEOS)) { expect(ids.has(id), id).toBe(true); expect(existsSync(`public/media/3d/${v}.mp4`), v).toBe(true) }
     const usados = new Set(Object.values(VIDEOS).map((v) => `${v}.mp4`)); for (const f of readdirSync('public/media/3d')) expect(usados.has(f), f).toBe(true)
-    expect(videoUrl('Barbell_Squat')).toMatch(/^\/media\/3d\/.+\.mp4/); expect(videoUrl('Plank')).toBeNull()
+    expect(videoUrl('Barbell_Squat')).toMatch(/^\/media\/3d\/.+\.mp4/); expect(videoUrl('no-existe')).toBeNull()
   })
+  it('todos los ejercicios vigentes tienen video', () => { for (const id of ids) expect(videoUrl(id), id).toBeTruthy() })
   it('todo ejercicio con video tiene clave técnica, y ninguna clave apunta a un retirado', () => {
     for (const id of Object.keys(VIDEOS)) expect(clave(id), id).toBeTruthy()
     for (const id of Object.keys(CLAVES)) expect(ids.has(id), id).toBe(true)

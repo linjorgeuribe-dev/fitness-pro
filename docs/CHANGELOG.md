@@ -1,4 +1,8 @@
 # Cambios
+## 0.14.0 — 2027-01-02
+- **Videos 3D (tanda 4)**: 225 videos nuevos para los 226 ejercicios que faltaban. **Los 633 ejercicios del catálogo tienen video** (616 archivos). Los 226 nuevos se muestran como pendientes de revisión por un entrenador.
+- En los ejercicios de cuello el texto aclara que esos músculos no se colorean en el modelo.
+
 ## 0.13.1 — 2027-01-01
 - Los 407 ejercicios con video de las tandas 1 a 3 indican que **un entrenador revisó el movimiento** (aprobación comunicada por el responsable del proyecto). Los videos nuevos entran como pendientes (`src/anim/pendientes.json`) hasta su revisión.
 - Producción de la **tanda 4** lista (`scripts/animacion-3d/tanda4.py`, `catalogo4.py`, `catalogo4b.py`): 225 videos para los 226 ejercicios que faltan. Los videos aún no se renderizan ni se publican.

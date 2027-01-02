@@ -33,7 +33,7 @@ export function ExerciseVideo({ ex, fotos }: { ex: Exercise; fotos: React.ReactN
     <figure className="overflow-hidden rounded-2xl border border-line">
       {src ? <video src={src} aria-label={`Video 3D de ${ex.n}`} className="aspect-square w-full bg-[#1c2027] object-cover" autoPlay={!still} controls={still} loop muted playsInline onError={fallar} />
         : <div role="status" className="grid aspect-square place-items-center bg-[#1c2027] text-sm text-mute">Cargando video…</div>}
-      <figcaption className="bg-raised px-3 py-2 text-sm">{cue && <><b>Clave técnica:</b> {cue}</>}<span className="mt-1 block text-xs text-mute">Modelo 3D con músculos principales en rojo y secundarios en naranja. {revisado(ex.id) ? 'Movimiento revisado por un entrenador.' : 'Ilustrativo; revisión por un entrenador pendiente.'}</span></figcaption>
+      <figcaption className="bg-raised px-3 py-2 text-sm">{cue && <><b>Clave técnica:</b> {cue}</>}<span className="mt-1 block text-xs text-mute">{ex.p.includes('neck') ? 'Modelo 3D; los músculos del cuello no se colorean.' : 'Modelo 3D con músculos principales en rojo y secundarios en naranja.'} {revisado(ex.id) ? 'Movimiento revisado por un entrenador.' : 'Ilustrativo; revisión por un entrenador pendiente.'}</span></figcaption>
     </figure>
   )
 }

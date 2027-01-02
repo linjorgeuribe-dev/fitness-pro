@@ -294,9 +294,11 @@ test('video 3D: se reproduce, queda guardado sin conexión y, si falta, se ven l
   // Un retirado del catálogo no aparece al buscar, pero una rutina o historial viejo aún puede abrirlo
   await page.goto('/explore'); await page.getByLabel('Buscar ejercicio').fill('walking lunge'); await expect(page.getByText('Sin resultados')).toBeVisible()
   await page.goto('/explore/Bodyweight_Walking_Lunge'); await expect(page.getByText('ya no está en el catálogo')).toBeVisible()
-  // Un ejercicio sin video muestra sus fotos
-  await page.goto('/explore/Plank')
-  await expect(page.getByRole('heading', { name: 'Ejecución paso a paso' })).toBeVisible()
-  await expect(page.locator('video')).toHaveCount(0)
-  await expect(page.getByAltText(/: posición inicial y final/)).toBeVisible()
+  // Los videos de la última tanda avisan que falta la revisión del entrenador; los aprobados no
+  await page.goto('/explore/Plank'); await expect(page.locator('video')).toBeVisible({ timeout: 15_000 }); await expect(page.getByText('revisión por un entrenador pendiente')).toBeVisible()
+  await page.goto('/explore/Barbell_Squat'); await expect(page.getByText('Movimiento revisado por un entrenador.')).toBeVisible()
+  // Si el video no se puede descargar, se ven las fotos
+  await page.addInitScript(() => { const f = window.fetch; window.fetch = (u, o) => String(u).startsWith('/media/3d/') ? Promise.resolve(new Response('', { status: 404 })) : f(u, o) }) // antes del service worker, que respondería por su cuenta
+  await page.goto('/explore/Dumbbell_Scaption')
+  await expect(page.getByAltText(/: posición inicial y final/)).toBeVisible(); await expect(page.locator('video')).toHaveCount(0)
 })
