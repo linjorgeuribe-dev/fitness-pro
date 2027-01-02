@@ -13,7 +13,7 @@ SPA React 19 + TypeScript + Vite 8, estilos con Tailwind 4, datos en IndexedDB (
 │ lib/catalog ──► /data/*.json + /media/ex/*.webp         │
 │ Service Worker: precache app+catálogo, CacheFirst fotos │
 └────────────────────────────────────────────────────────┘
-        sincronización opcional (con cuenta) ──► Netlify Function /api/* ──► Neon (Postgres)
+        sincronización con la cuenta ──► Netlify Function /api/* ──► Neon (Postgres)
 ```
 
 ## Por qué local-first

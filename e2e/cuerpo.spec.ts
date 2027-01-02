@@ -1,8 +1,9 @@
 import { expect, test } from '@playwright/test'
+import { register } from './ayuda'
 
 test('nutrición, agua, sueño, medidas y foto de progreso', async ({ page }) => {
   const errors: string[] = []; page.on('pageerror', (e) => errors.push(e.message))
-  await page.goto('/')
+  await register(page)
   await page.getByRole('button', { name: 'Reducir grasa corporal' }).click()
   for (let i = 0; i < 3; i++) await page.getByRole('button', { name: 'Continuar' }).click()
   await page.getByRole('button', { name: 'Hombre' }).click()
@@ -38,11 +39,15 @@ test('nutrición, agua, sueño, medidas y foto de progreso', async ({ page }) =>
   await expect(page.getByText(/Cintura 85 · Cuello 38/)).toBeVisible()
   await page.waitForTimeout(300); await page.screenshot({ path: 'docs/capturas/15-medidas.png' })
 
-  // Foto: se guarda localmente, se abre y se elimina
+  // Foto: se guarda localmente, avisa al cerrar sesión, se abre y se elimina
   await page.getByRole('tab', { name: 'Fotos' }).click()
   await page.getByLabel('Elegir foto de progreso').setInputFiles('public/icon-512.png')
   await expect(page.getByRole('button', { name: /Ver foto del/ })).toBeVisible()
-  await page.reload(); await page.getByRole('tab', { name: 'Fotos' }).click()
+  await page.goto('/profile'); await page.getByRole('tab', { name: 'Ajustes y datos' }).click()
+  await page.getByRole('button', { name: 'Cerrar sesión' }).click()
+  await expect(page.getByText(/1 foto de progreso está solo en este dispositivo/)).toBeVisible()
+  await page.getByRole('dialog').getByRole('button', { name: 'Cancelar' }).click()
+  await page.goto('/cuerpo'); await page.getByRole('tab', { name: 'Fotos' }).click()
   await page.getByRole('button', { name: /Ver foto del/ }).click()
   await page.getByRole('button', { name: 'Eliminar foto' }).click()
   await expect(page.getByText('Sin fotos todavía')).toBeVisible()

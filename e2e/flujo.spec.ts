@@ -1,10 +1,10 @@
 import { expect, test, type Page } from '@playwright/test'
+import { register } from './ayuda'
 
 const shot = async (page: Page, name: string) => (await page.waitForTimeout(450), page.screenshot({ path: `docs/capturas/${name}.png` }))
 
 async function onboard(page: Page) {
-  await page.goto('/')
-  await expect(page.getByRole('heading', { name: '¿Qué quieres lograr?' })).toBeVisible()
+  await register(page)
   await shot(page, '01-onboarding')
   await page.getByRole('button', { name: 'Ganar masa muscular' }).click()
   await page.getByRole('button', { name: 'Continuar' }).click()
@@ -142,7 +142,7 @@ test('rutinas: generar, editar, duplicar y eliminar', async ({ page }) => {
   await expect(page.getByRole('link', { name: /\(copia\)/ })).toHaveCount(0)
 })
 
-test('herramientas, tema y borrado de datos', async ({ page }) => {
+test('herramientas, tema y cierre de sesión', async ({ page }) => {
   await onboard(page)
   await page.getByRole('link', { name: 'Perfil', exact: true }).click()
   await page.getByRole('tab', { name: 'herramientas' }).click()
@@ -155,9 +155,9 @@ test('herramientas, tema y borrado de datos', async ({ page }) => {
   await page.getByRole('button', { name: 'Claro' }).click()
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
   await shot(page, '11-tema-claro')
-  await page.getByRole('button', { name: 'Borrar datos de este dispositivo' }).click()
-  await page.getByRole('button', { name: 'Borrar todo', exact: true }).click()
-  await expect(page.getByRole('heading', { name: '¿Qué quieres lograr?' })).toBeVisible()
+  await page.getByRole('button', { name: 'Cerrar sesión' }).click()
+  await expect(page.getByRole('heading', { name: 'Entrena con tu cuenta' })).toBeVisible()
+  await expect(page.getByText('Hay datos en este dispositivo')).toHaveCount(0)
 })
 
 test('sin conexión: la app abre y permite registrar un entrenamiento', async ({ page, context }) => {

@@ -11,6 +11,7 @@ const KINDS = new Set(['profile', 'routine', 'session', 'body', 'day', 'measure'
 const COOKIE = 'fp_session'
 const SESSION_DAYS = 30
 const MAX_BODY = 2_000_000, MAX_RECORD = 300_000, MAX_CHANGES = 1000, PULL_LIMIT = 2000
+const MAX_REG_HOUR = 30 // por red: un grupo puede registrarse desde el mismo wifi
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
 const json = (status: number, body: unknown, headers: Record<string, string> = {}) =>
@@ -82,7 +83,7 @@ export async function handle(req: Request, ctx: Ctx): Promise<Response> {
         const c = credentials(await body(req))
         if (!c) return fail(400, 'Escribe un correo válido.')
         if (c.password.length < 10) return fail(400, 'La contraseña debe tener al menos 10 caracteres.')
-        if (await limited(ctx.db, 'reg:' + ctx.ip, 5, 60)) return fail(429, 'Demasiados intentos. Espera un momento.')
+        if (await limited(ctx.db, 'reg:' + ctx.ip, MAX_REG_HOUR, 60)) return fail(429, 'Demasiados intentos. Espera un momento.')
         await strike(ctx.db, 'reg:' + ctx.ip)
         const hash = await hashPassword(c.password)
         const rows = await ctx.db.query('insert into users (email, pass_hash) values ($1, $2) on conflict (email) do nothing returning id', [c.email, hash])
@@ -108,6 +109,8 @@ export async function handle(req: Request, ctx: Ctx): Promise<Response> {
         const u = await currentUser(ctx, req)
         if (!u) return fail(401, 'Sin sesión.')
         const b = await body(req)
+        // El dispositivo dice de quién son sus datos: si la cookie es de otra cuenta, no se mezclan.
+        if (b?.account !== undefined && b.account !== u.email) return fail(401, 'La sesión es de otra cuenta. Vuelve a entrar.')
         const since = Number(b?.since ?? 0)
         if (!b || !Number.isSafeInteger(since) || since < 0 || !Array.isArray(b.changes) || b.changes.length > MAX_CHANGES) return fail(400, 'Petición inválida.')
         const changes: { kind: string; id: string; data: unknown; deleted: boolean }[] = []

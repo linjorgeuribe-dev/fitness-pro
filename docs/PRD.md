@@ -18,7 +18,7 @@ Persona que entrena en gimnasio y quiere saber qué hacer hoy, registrar rápido
 No evaluadas a fondo todavía: StrengthLog, Freeletics, Nike Training Club, Technogym.
 
 ## Diferenciadores de esta versión
-Todo gratis y sin cuenta · funciona offline · en español · explica cada sugerencia · sustitución de ejercicio en 2 toques cuando la máquina está ocupada.
+Todo gratis, con cuenta propia · funciona offline · en español · explica cada sugerencia · sustitución de ejercicio en 2 toques cuando la máquina está ocupada.
 
 ## Alcance entregado y pendiente
 Ver `ROADMAP.md`.

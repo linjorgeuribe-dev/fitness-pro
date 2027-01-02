@@ -18,7 +18,7 @@ Todas las respuestas son JSON. Las peticiones POST exigen `Content-Type: applica
 | `POST /api/login` | `{ email, password }` | 200 `{ email }` + cookie · 401 · 429 |
 | `POST /api/logout` | `{}` | 200 |
 | `GET /api/me` | — | 200 `{ email }` · 401 |
-| `POST /api/sync` | `{ since, changes: [{ kind, id, data, deleted }] }` | 200 `{ changes, cursor, more }` · 400 · 401 |
+| `POST /api/sync` | `{ account, since, changes: [{ kind, id, data, deleted }] }` | 200 `{ changes, cursor, more }` · 400 · 401 (sin sesión, o `account` no es el correo de la sesión) |
 | `POST /api/account/delete` | `{ password }` | 200 · 401 |
 
 Desarrollo local: `node scripts/local-server.mjs` sirve `dist/` y la API con Postgres embebido (PGlite).

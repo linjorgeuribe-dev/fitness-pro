@@ -8,8 +8,8 @@ import { Button, Chip, Field, inputCls, cx } from '../components/ui'
 import { loadCatalog } from '../lib/catalog'
 import { generateRoutine } from '../engine/generator'
 import { lbToKg } from '../engine/calc'
-import { Sheet } from '../components/ui'
-import { SignInForm } from '../components/AccountCard'
+import { syncNow } from '../lib/sync'
+import { SignOutButton } from '../components/AccountCard'
 
 const LEVEL_HELP = { 1: 'Menos de 1 año entrenando con constancia', 2: '1 a 3 años con técnica sólida', 3: 'Más de 3 años y progresión planificada' }
 const PRIORITY: Muscle[] = ['chest', 'lats', 'shoulders', 'biceps', 'triceps', 'quadriceps', 'hamstrings', 'glutes', 'calves', 'abdominals']
@@ -71,12 +71,11 @@ export function ProfileForm({ p, set, step }: { p: Profile; set: (patch: Partial
 
 const TITLES = ['¿Qué quieres lograr?', 'Tu experiencia y tu semana', '¿Con qué entrenas?', 'Últimos datos']
 
-export default function Onboarding() {
+export default function Onboarding({ email }: { email: string }) {
   const [p, setP] = useState<Profile>({ ...DEFAULT_PROFILE })
   const [step, setStep] = useState(0)
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState('')
-  const [login, setLogin] = useState(false), [noProfile, setNoProfile] = useState(false)
   const set = (patch: Partial<Profile>) => setP((x) => ({ ...x, ...patch }))
   const finish = async () => {
     setBusy(true); setErr('')
@@ -86,6 +85,7 @@ export default function Onboarding() {
       const routine = generateRoutine(profile, catalog)
       await db.transaction('rw', db.profile, db.routines, async () => { await db.profile.put(profile); await db.routines.put(routine) })
       requestPersistence()
+      syncNow().catch(() => {}) // respaldo inmediato; si falla, se reintenta solo
     } catch { setErr('No se pudo guardar tu perfil. Revisa tu conexión e inténtalo de nuevo.'); setBusy(false) }
   }
   return (
@@ -95,11 +95,7 @@ export default function Onboarding() {
       <div className="mb-6 h-1.5 rounded-full bg-raised" aria-hidden><div className="h-full rounded-full bg-ember transition-all" style={{ width: `${(step + 1) * 25}%` }} /></div>
       <h1 className="mb-6 text-3xl font-extrabold tracking-tight">{TITLES[step]}</h1>
       <div className="rise flex-1" key={step}><ProfileForm p={p} set={set} step={step} />
-        {step === 0 && <button type="button" className="mt-4 min-h-11 text-sm font-semibold text-ember" onClick={() => setLogin(true)}>Ya tengo cuenta: iniciar sesión</button>}</div>
-      <Sheet open={login} onClose={() => setLogin(false)} title="Iniciar sesión">
-        {noProfile ? <p className="text-sm text-mute">Sesión iniciada, pero tu cuenta aún no tiene un perfil guardado. Cierra esta ventana y completa los 4 pasos; se sincronizará al terminar.</p>
-          : <SignInForm onDone={async () => { if (!(await db.profile.get('me'))) setNoProfile(true) }} />}
-      </Sheet>
+        {step === 0 && <div className="mt-6 flex flex-wrap items-center justify-between gap-3 text-sm text-mute"><span className="min-w-0 break-all">Cuenta: {email}</span><SignOutButton /></div>}</div>
       {err && <p className="mt-4 text-sm text-bad" role="alert">{err}</p>}
       <div className="sticky bottom-0 mt-6 flex gap-3 bg-bg py-3">
         {step > 0 && <Button size="lg" onClick={() => setStep(step - 1)} aria-label="Atrás"><ArrowLeft size={20} /></Button>}

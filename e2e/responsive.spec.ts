@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test'
+import { register } from './ayuda'
 test('escritorio: navegación lateral y sin desbordes horizontales', async ({ page }) => {
-  await page.goto('/')
+  await register(page)
   for (let i = 0; i < 3; i++) await page.getByRole('button', { name: 'Continuar' }).click()
   await page.getByRole('button', { name: 'Crear mi rutina' }).click()
   await expect(page.getByRole('navigation', { name: 'Principal' })).toBeVisible()

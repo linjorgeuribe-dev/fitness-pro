@@ -5,7 +5,9 @@ import { ProfileCtx, useActive, useProfileLive } from './lib/store'
 import { cx } from './components/ui'
 import Onboarding from './pages/Onboarding'
 import Home from './pages/Home'
-import { startAutoSync } from './lib/sync'
+import Welcome, { FirstSync } from './pages/Welcome'
+import { ExpiredBanner } from './components/AccountCard'
+import { startAutoSync, useAccount } from './lib/sync'
 
 const Explore = lazy(() => import('./pages/Explore'))
 const ExerciseDetail = lazy(() => import('./pages/ExerciseDetail'))
@@ -27,6 +29,7 @@ const TABS = [
 
 export default function App() {
   const profile = useProfileLive()
+  const acct = useAccount()
   const active = useActive()
   const loc = useLocation()
   useEffect(() => { document.documentElement.dataset.theme = profile?.theme ?? 'dark' }, [profile?.theme])
@@ -37,8 +40,9 @@ export default function App() {
   }, [loc.pathname])
   useEffect(() => startAutoSync(), [])
 
-  if (profile === undefined) return <div className="grid min-h-dvh place-items-center text-mute" role="status">Cargando…</div>
-  if (profile === null) return <Onboarding />
+  if (profile === undefined || acct === undefined) return <div className="grid min-h-dvh place-items-center text-mute" role="status">Cargando…</div>
+  if (!acct) return <Welcome />
+  if (profile === null) return acct.lastSync === null ? <FirstSync expired={acct.expired} /> : <Onboarding email={acct.email} />
   const inWorkout = loc.pathname === '/workout'
 
   return (
@@ -63,6 +67,7 @@ export default function App() {
         </nav>
       )}
       <main id="main">
+        {!inWorkout && <ExpiredBanner />}
         <Suspense fallback={<div className="p-8 text-center text-mute" role="status">Cargando…</div>}>
           <Routes>
             <Route path="/" element={<Home />} />

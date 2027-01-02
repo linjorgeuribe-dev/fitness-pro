@@ -1,4 +1,11 @@
 # Cambios
+## 0.15.0 — 2027-01-02
+- **Cuenta obligatoria**: la app empieza en «Crear cuenta» / «Iniciar sesión». Después de entrar sigue funcionando sin conexión. Los datos que ya había sin cuenta pasan a la cuenta con la que se entre.
+- **Corregido: datos mezclados en un teléfono compartido**. Cerrar sesión conservaba los datos y se copiaban a la cuenta de la siguiente persona. Ahora cerrar sesión sube lo pendiente y borra el dispositivo (avisa si algo no se subió o si hay fotos). El servidor también rechaza datos de una cuenta enviados con la sesión de otra.
+- Sesión vencida: se puede seguir entrenando y un aviso pide volver a entrar; antes se desvinculaba la cuenta en silencio.
+- Eliminar la cuenta borra también los datos del dispositivo. Se retiró «Borrar datos de este dispositivo»: lo hace «Cerrar sesión».
+- Registro: hasta 30 cuentas por hora desde una misma red (antes 5).
+
 ## 0.14.0 — 2027-01-02
 - **Videos 3D (tanda 4)**: 225 videos nuevos para los 226 ejercicios que faltaban. **Los 633 ejercicios del catálogo tienen video** (616 archivos). Los 226 nuevos se muestran como pendientes de revisión por un entrenador.
 - En los ejercicios de cuello el texto aclara que esos músculos no se colorean en el modelo.
